@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import axios from "axios";
 import { Category, ProductForm } from "@/utils/types";
+import { API_BASE_URL } from "@/utils/api";
 
 export default function AddProductPage() {
     const router = useRouter();
@@ -30,7 +31,7 @@ export default function AddProductPage() {
     useEffect(() => {
         const fetchCategories = async () => {
             try {
-                const res = await axios.get("http://localhost:4000/api/v1/categories");
+                const res = await axios.get(`{API_BASE_URL}/api/v1/categories`);
                 setCategoryList(res.data.data);
 
             } catch (err) {
@@ -45,7 +46,7 @@ export default function AddProductPage() {
         if (!newCategoryName.trim()) return;
         setAddingCategory(true);
         try {
-            const res = await axios.post("http://localhost:4000/api/v1/categories", {
+            const res = await axios.post(`${API_BASE_URL}/api/v1/categories`, {
                 name: newCategoryName.trim(),
             });
             setCategoryList([...categoryList, res.data.data]);
@@ -106,7 +107,7 @@ export default function AddProductPage() {
             );
             imageFiles.forEach((file) => formData.append("images", file));
 
-            await axios.post("http://localhost:4000/api/v1/product/list-product", formData, {
+            await axios.post(`${API_BASE_URL}/api/v1/product/list-product`, formData, {
                 headers: { "Content-Type": "multipart/form-data" },
             });
 

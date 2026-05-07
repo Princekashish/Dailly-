@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import axios from "axios";
 import { ProductForm, Category } from "@/utils/types";
+import { API_BASE_URL } from "@/utils/api";
+
 
 export default function EditProductPage() {
     const params = useParams();
@@ -38,7 +40,7 @@ export default function EditProductPage() {
     // FETCH PRODUCT
     const fetchProduct = async () => {
         try {
-            const res = await axios.get(`http://localhost:4000/api/v1/product/${id}`);
+            const res = await axios.get(`${API_BASE_URL}/api/v1/product/${id}`);
             const product = res.data;
 
             setForm({
@@ -88,7 +90,7 @@ export default function EditProductPage() {
     const handleDelete = async () => {
         setDeleting(true);
         try {
-            await axios.delete(`http://localhost:4000/api/v1/product/${id}`);
+            await axios.delete(`${API_BASE_URL}/api/v1/product/${id}`);
             router.push("/products");
         } catch (err) {
             console.error(err);
@@ -130,7 +132,7 @@ export default function EditProductPage() {
             });
 
             await axios.put(
-                `http://localhost:4000/api/v1/product/${id}`,
+                `${API_BASE_URL}/api/v1/product/${id}`,
                 formData,
                 { headers: { "Content-Type": "multipart/form-data" } }
             );

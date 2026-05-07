@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Category, Product } from "@/utils/types";
 import axios from "axios";
+import { API_BASE_URL } from "@/utils/api";
 
 // SWIPER
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -30,7 +31,7 @@ export default function ProductsPage() {
       if (title) params.title = title;
       if (categoryId) params.categoryId = categoryId;
 
-      const res = await axios.get("http://localhost:4000/api/v1/product", { params });
+      const res = await axios.get(`${API_BASE_URL}/api/v1/product`, { params });
       setItems(res.data || []);
       console.log("Fetched products:", res.data);
     } catch (err) {
@@ -43,7 +44,7 @@ export default function ProductsPage() {
 
   const fetchCategories = async () => {
     try {
-      const res = await axios.get("http://localhost:4000/api/v1/categories");
+      const res = await axios.get(`${API_BASE_URL}/api/v1/categories`);
 
       setCategories(res.data.data || []);
     } catch (err) {

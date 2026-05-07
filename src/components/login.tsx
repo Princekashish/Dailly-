@@ -3,6 +3,7 @@
 import axios from "axios";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { API_BASE_URL } from "@/utils/api";
 
 export default function AuthPage() {
      const router = useRouter()
@@ -42,7 +43,7 @@ export default function AuthPage() {
             };
 
             const response = await axios.post(
-                "http://localhost:4000/api/v1/auth/login",
+                `${API_BASE_URL}/api/v1/auth/login`,
                 user,
                 { withCredentials: true }
             );
