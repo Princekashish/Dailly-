@@ -31,7 +31,7 @@ export default function AddProductPage() {
     useEffect(() => {
         const fetchCategories = async () => {
             try {
-                const res = await axios.get(`{API_BASE_URL}/api/v1/categories`);
+                const res = await axios.get(`${API_BASE_URL}/api/v1/categories`);
                 setCategoryList(res.data.data);
 
             } catch (err) {
