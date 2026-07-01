@@ -54,7 +54,6 @@ export default function AuthPage() {
 
 
         } catch (error) {
-            console.log("Login failed", error);
             setError("Invalid email or password");
         } finally {
             setLoading(false);

@@ -33,7 +33,6 @@ export default function ProductsPage() {
 
       const res = await axios.get(`${API_BASE_URL}/api/v1/product`, { params });
       setItems(res.data || []);
-      console.log("Fetched products:", res.data);
     } catch (err) {
       console.error("Failed to fetch products", err);
       setItems([]);
@@ -52,9 +51,6 @@ export default function ProductsPage() {
       setCategories([]);
     }
   };
-
-  console.log(items);
-
 
   return (
     <div className="min-h-screen bg-gray-100 px-4 py-10 text-black">
@@ -84,7 +80,6 @@ export default function ProductsPage() {
             value={selectedCategoryId}
             onChange={(e) => {
               const categoryId = e.target.value;
-              console.log("Selected category ID:", categoryId);
               setSelectedCategoryId(categoryId);
               fetchProducts(categoryId, searchTitle);
             }}
