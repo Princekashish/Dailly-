@@ -1,6 +1,7 @@
 "use client"
 import { BedSingle, EllipsisVertical, Pencil, Shirt, Trash2, UsersRound } from 'lucide-react';
 import React, { useEffect, useState } from 'react'
+import AdditemModal from './additemModal';
 // import AddItemModal from './additemModal';
 
 export default function Laundryservice() {
@@ -196,7 +197,11 @@ export default function Laundryservice() {
     const handleModal = () => {
         setIsModalOpen(!isModalOpen)
     }
-    console.log(isModalOpen);
+    const handleCloseModal = () => {
+        setIsModalOpen(false)
+        console.log(isModalOpen);
+
+    }
 
     return (
         <div className='flex flex-col gap-5 '>
@@ -285,15 +290,19 @@ export default function Laundryservice() {
                 ))
             }
 
-            <div>
-                {/* <AddItemModal
-                    isOpen={isModalOpen}
-                    onClose={handleCloseModal}
-                    categories={categoryOptions}
-                    defaultCategoryId={activeCategoryId}
-                    onSave={handleSaveItem}
-                /> */}
-            </div>
+            {
+                isModalOpen && (
+                    <div>
+                        <AdditemModal
+                            isOpen={isModalOpen}
+                            onClose={handleCloseModal}
+                        // categories={categoryOptions}
+                        // defaultCategoryId={activeCategoryId}
+                        // onSave={handleSaveItem}
+                        />
+                    </div>
+                )
+            }
         </div>
     )
 }
