@@ -6,6 +6,8 @@ import Link from 'next/link'
 import React from 'react'
 
 export default function page() {
+
+    
     return (
         <div>
             <p className=' pl-3 flex text-sm justify-start items-center'>Service <ChevronRight size="15" /> <span className='font-semibold'>Laundry</span></p>

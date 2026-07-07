@@ -35,3 +35,26 @@ export type ProductForm = {
 //   isActive: boolean;
 //   categoryId: string; // send only ID
 // };
+
+export type LaundryCategory = {
+  _id: string;
+  description: string;
+  isActive: boolean;
+  name: string;
+  image?: string;
+};
+
+export type LaundryItems = {
+  _id: string;
+  name: string;
+  description: string;
+  image?: string;
+  isActive: boolean;
+  price: {
+    dryClean: number;
+    iron: number;
+    normal: number;
+    washIron: number;
+  };
+  category: LaundryCategory;
+};
